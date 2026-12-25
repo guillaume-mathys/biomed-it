@@ -1,6 +1,6 @@
 services:
   orthanc:
-    image: orthancteam/orthanc
+    image: orthancteam/orthanc@sha256:06b8baab0c63cd58de5474a74b64096a82ea3f7eab2aa471e217cc48c9ae11bf # Orthanc 1.13.0
     container_name: orthanc
     ports:
       - "8042:8042"
@@ -12,7 +12,7 @@ services:
       ORTHANC__REGISTERED_USERS: '{"orthanc": "orthanc"}'
     restart: unless-stopped
   hapi-fhir:
-    image: hapiproject/hapi:latest
+    image: hapiproject/hapi@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
     container_name: hapi-fhir
     ports:
       - "8080:8080"
@@ -25,7 +25,7 @@ services:
       hapi-init:
         condition: service_completed_successfully
   hapi-init:
-    image: alpine
+    image: alpine@sha256:3f4d6b32e26703c6082839234f43769d5046b3ac7c910033911d1e71d8cd630a
     volumes:
       - hapi-data:/data
     command: chown -R 65532:65532 /data
