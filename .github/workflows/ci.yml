@@ -1,0 +1,16 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  verifier-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+
+      - name: Vérifier docker-compose.yml
+        run: docker compose config -q
