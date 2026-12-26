@@ -14,3 +14,5 @@ jobs:
 
       - name: Vérifier docker-compose.yml
         run: docker compose config -q
+      - name: Scanner les images Docker
+        run: ./scan_images.sh

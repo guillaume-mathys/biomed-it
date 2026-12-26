@@ -1,0 +1,14 @@
+# Risques acceptes le 2026-12-26, a revoir avant le 2027-03-31
+
+# Orthanc : linux-libc-dev = fichiers d'en-tete, pas un noyau en marche
+CVE-2026-139281 exp:2027-03-31
+CVE-2026-99590 exp:2027-03-31
+CVE-2026-99676 exp:2027-03-31
+
+# HAPI 8.12.0 : attendre une nouvelle image, reseau local uniquement
+CVE-2026-111497 exp:2027-03-31
+CVE-2026-33701 exp:2027-03-31
+CVE-2026-118028 exp:2027-03-31
+CVE-2026-47884 exp:2027-03-31
+CVE-2026-47890 exp:2027-03-31
+CVE-2026-59313 exp:2027-03-31
