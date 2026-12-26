@@ -25,7 +25,7 @@ services:
       hapi-init:
         condition: service_completed_successfully
   hapi-init:
-    image: alpine@sha256:3f4d6b32e26703c6082839234f43769d5046b3ac7c910033911d1e71d8cd630a
+    image: alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
     volumes:
       - hapi-data:/data
     command: chown -R 65532:65532 /data
