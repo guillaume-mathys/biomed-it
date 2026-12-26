@@ -9,7 +9,7 @@ services:
       - /home/guillaume/orthanc-db:/var/lib/orthanc/db
     environment:
       WSI_PLUGIN_ENABLED: "true"
-      ORTHANC__REGISTERED_USERS: '{"orthanc": "orthanc"}'
+      ORTHANC__REGISTERED_USERS: '{"orthanc": "${ORTHANC_PASSWORD}"}'
     restart: unless-stopped
   hapi-fhir:
     image: hapiproject/hapi@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
