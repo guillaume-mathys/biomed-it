@@ -1,6 +1,6 @@
 services:
   orthanc:
-    image: orthancteam/orthanc@sha256:06b8baab0c63cd58de5474a74b64096a82ea3f7eab2aa471e217cc48c9ae11bf # Orthanc 1.13.0
+    image: orthancteam/orthanc@sha256:50c85939a9b4f5755d09f298e54cba420ec208cd21a5d95e1cb8adc76f181d86 # Orthanc 1.13.1 (image 26.12.0)
     container_name: orthanc
     ports:
       - "8042:8042"
