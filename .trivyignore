@@ -1,7 +1,7 @@
 # Risques acceptes le 2026-12-26, a revoir avant le 2027-03-31
 
 # Orthanc : linux-libc-dev = fichiers d'en-tete, pas un noyau en marche
-# CVE-2026-139281 exp:2027-03-31
+CVE-2026-139281 exp:2027-03-31
 CVE-2026-99590 exp:2027-03-31
 CVE-2026-99676 exp:2027-03-31
 
