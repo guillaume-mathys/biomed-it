@@ -9,3 +9,41 @@ scrape_configs:
   - job_name: serveur
     static_configs:
       - targets: ["node-exporter:9100"]
+
+  # HAPI doit repondre correctement a une vraie demande web
+  - job_name: test-web
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ["http://hapi-fhir:8080/fhir/metadata"]
+        labels:
+          service: hapi
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+
+  # Orthanc et Caddy : on verifie que leur porte est ouverte
+  - job_name: test-port
+    metrics_path: /probe
+    params:
+      module: [tcp_connect]
+    static_configs:
+      - targets: ["orthanc:8042"]
+        labels:
+          service: orthanc
+      - targets: ["caddy:443"]
+        labels:
+          service: caddy
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
+        

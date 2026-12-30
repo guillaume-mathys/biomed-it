@@ -55,6 +55,10 @@ services:
     volumes:
       - /:/host:ro,rslave
     restart: unless-stopped
+  blackbox:
+    image: prom/blackbox-exporter@sha256:a4b19cef2800d1ab47dd77f7feb9cd9295d45419b0354339f45c912358b5286e # v0.30.0
+    container_name: blackbox
+    restart: unless-stopped
   prometheus:
     image: prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c # v3.17.0
     container_name: prometheus
