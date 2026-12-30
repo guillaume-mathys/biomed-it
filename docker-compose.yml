@@ -15,7 +15,7 @@ services:
     image: hapiproject/hapi@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
     container_name: hapi-fhir
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     restart: unless-stopped
     volumes:
       - hapi-data:/app/target
@@ -29,6 +29,23 @@ services:
     volumes:
       - hapi-data:/data
     command: chown -R 65532:65532 /data
+  caddy:
+    image: caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 # 2.11.9
+    container_name: caddy
+    ports:
+      - "8443:443"
+    environment:
+      HAPI_PASSWORD: "${HAPI_PASSWORD}"
+    command:
+      - sh
+      - -c
+      - export HAPI_PASSWORD_HASH="$$(caddy hash-password --plaintext "$$HAPI_PASSWORD")" && exec caddy run --config /etc/caddy/Caddyfile
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - hapi-fhir
+    restart: unless-stopped
   node-exporter:
     image: prom/node-exporter@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe # v1.13.1
     container_name: node-exporter
@@ -61,3 +78,4 @@ volumes:
   hapi-data:
   prometheus-data:
   grafana-data:
+  caddy-data:
